@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>根芽·亲子探索助手 — 冶底岱庙探索攻略包</title>
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background: #F7F3ED;
+  color: #3A2E25;
+  line-height: 1.75;
+  font-size: 15px;
+  overflow-x: hidden;
+  padding-top: 52px;
+}
+
+/* ===== Colors ===== */
+:root {
+  --bg: #F7F3ED;
+  --bg-card: #FFFDF8;
+  --ink: #3A2E25;
+  --ink-light: #6B5D50;
+  --ink-muted: #9C8E80;
+  --red: #C0392B;
+  --red-light: #E8D0CC;
+  --green: #2E7D5B;
+  --green-light: #D4E8DC;
+  --green-glow: rgba(46,125,91,0.12);
+  --gold: #B8860B;
+  --gold-light: #F5E6C8;
+  --blue: #3A6B8C;
+  --border: #E0D5C7;
+  --shadow: 0 2px 12px rgba(58,46,37,0.08);
+}
+
+/* ===== Nav ===== */
+.top-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(247,243,237,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.top-nav::-webkit-scrollbar { display: none; }
+.nav-inner {
+  display: flex; min-width: max-content; padding: 0 8px;
+}
+.nav-item {
+  flex-shrink: 0;
+  padding: 14px 12px 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap;
+  transition: all 0.25s;
+}
+.nav-item.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+  font-weight: 600;
+}
+
+/* ===== Hero ===== */
+.hero {
+  text-align: center;
+  padding: 48px 24px 32px;
+  background: linear-gradient(180deg, #EDE6DA 0%, var(--bg) 100%);
+}
+.hero-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.hero-sub {
+  font-size: 14px;
+  color: var(--ink-light);
+  margin-bottom: 16px;
+}
+.hero-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  background: var(--red);
+  color: #fff;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===== Section ===== */
+.section {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 18px 20px;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-left: 14px;
+  border-left: 4px solid var(--red);
+  line-height: 1.4;
+}
+.section-title .emoji { margin-right: 6px; }
+
+/* ===== Divider ===== */
+.divider {
+  text-align: center;
+  padding: 20px 0;
+  color: var(--border);
+  font-size: 20px;
+  letter-spacing: 12px;
+  user-select: none;
+}
+.divider::before {
+  content: "❖ ✦ ❖";
+  color: var(--gold);
+  opacity: 0.45;
+}
+
+/* ===== Card ===== */
+.card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.card p { margin-bottom: 6px; color: var(--ink-light); }
+.card p:last-child { margin-bottom: 0; }
+
+/* ===== Highlight Card ===== */
+.highlight-card {
+  background: var(--green-glow);
+  border-left: 4px solid var(--green);
+  padding: 14px 16px;
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 12px;
+}
+.highlight-card strong { color: var(--green); }
+
+/* ===== Name Card ===== */
+.name-card {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.name-card .label {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.name-card .value {
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.name-card .value:last-child { margin-bottom: 0; }
+
+/* ===== Stars ===== */
+.stars { color: var(--gold); letter-spacing: 1px; }
+
+/* ===== Highlights Table ===== */
+.highlights-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.highlights-table th {
+  background: var(--red);
+  color: #fff;
+  padding: 8px 10px;
+  font-size: 13px;
+  text-align: left;
+  font-weight: 600;
+}
+.highlights-table th:first-child { border-radius: 8px 0 0 0; }
+.highlights-table th:last-child { border-radius: 0 8px 0 0; }
+.highlights-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--ink-light);
+}
+.highlights-table td:first-child { font-weight: 600; color: var(--ink); }
+
+/* ===== Timeline ===== */
+.timeline {
+  position: relative;
+  padding-left: 28px;
+  margin: 12px 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: var(--green);
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 14px;
+  padding-left: 8px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -22px; top: 8px;
+  width: 10px; height: 10px;
+  background: var(--green);
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+.timeline-item .time {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 600;
+}
+.timeline-item .place {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ===== Story Cards ===== */
+.story-card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.story-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+}
+.story-card:nth-child(1)::before { background: var(--green); }
+.story-card:nth-child(2)::before { background: var(--red); }
+.story-card:nth-child(3)::before { background: var(--gold); }
+.story-card:nth-child(4)::before { background: var(--blue); }
+.story-card .story-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.story-card .story-body {
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.8;
+}
+
+/* ===== Question Cards ===== */
+.question-card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--green);
+}
+.question-card .q-num {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.question-card .q-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.question-card .q-hint {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* ===== Task Cards ===== */
+.task-card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+.task-card.completed {
+  border-color: var(--green);
+  background: linear-gradient(135deg, var(--green-glow), var(--bg-card));
+}
+.task-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.task-checkbox {
+  width: 22px; height: 22px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+  margin-top: 2px;
+  cursor: pointer;
+}
+.task-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1;
+}
+.task-desc {
+  font-size: 13px;
+  color: var(--ink-light);
+  margin-left: 32px;
+  line-height: 1.7;
+}
+.task-input {
+  display: inline-block;
+  border-bottom: 1.5px solid var(--green);
+  min-width: 40px;
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* ===== Progress Bar ===== */
+.progress-wrap {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.progress-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.progress-bar-bg {
+  height: 10px;
+  background: var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), #4CAF50);
+  border-radius: 5px;
+  transition: width 0.4s ease;
+}
+.progress-text {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* ===== Photo Spot ===== */
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+.photo-card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 16px 14px 14px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.photo-card.checked {
+  background: var(--green-light);
+  border-color: var(--green);
+}
+.photo-card.checked::after {
+  content: '✓';
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 22px;
+  text-align: center;
+}
+.photo-emoji {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 8px;
+}
+.photo-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.photo-tip {
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.photo-progress-wrap {
+  margin-top: 16px;
+}
+
+/* ===== Picture Book ===== */
+.book-container {
+  perspective: 800px;
+  margin: 16px 0;
+  position: relative;
+  height: 320px;
+}
+.book-page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+.book-page.flipped {
+  transform: rotateY(-180deg);
+}
+.book-page .page-emoji {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+.book-page .page-quote {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.book-page .page-text {
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.8;
+}
+.book-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 12px;
+}
+.book-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  background: var(--bg-card);
+  color: var(--green);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.book-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.book-btn:active:not(:disabled) {
+  background: var(--green);
+  color: #fff;
+}
+.book-dots {
+  display: flex;
+  gap: 8px;
+}
+.book-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: all 0.3s;
+}
+.book-dot.active {
+  background: var(--green);
+  width: 20px;
+  border-radius: 4px;
+}
+
+/* ===== Knowledge Accordion ===== */
+.knowledge-item {
+  background: var(--bg-card);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.knowledge-header {
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.knowledge-header:active { background: rgba(0,0,0,0.02); }
+.knowledge-header .kh-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.knowledge-header .kh-arrow {
+  font-size: 14px;
+  color: var(--ink-muted);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+.knowledge-item.open .kh-arrow {
+  transform: rotate(90deg);
+}
+.knowledge-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.knowledge-body-inner {
+  padding: 0 16px 16px;
+}
+.knowledge-body-inner p {
+  font-size: 14px;
+  color: var(--ink-light);
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+.knowledge-body-inner p:last-child { margin-bottom: 0; }
+.knowledge-body-inner .sub-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+.knowledge-body-inner .fun-fact {
+  background: var(--green-glow);
+  border-left: 3px solid var(--green);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--green);
+}
+
+/* ===== Extend Cards ===== */
+.extend-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.extend-card .ec-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.extend-card .ec-item {
+  font-size: 14px;
+  color: var(--ink-light);
+  padding: 4px 0;
+  line-height: 1.7;
+}
+
+/* ===== Table ===== */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.info-table th, .info-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.info-table th {
+  background: var(--gold-light);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ===== Back to Top ===== */
+.back-top {
+  position: fixed;
+  bottom: 24px; right: 20px;
+  width: 44px; height: 44px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(192,57,43,0.3);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  transition: opacity 0.3s;
+}
+.back-top.show { display: flex; }
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 32px 18px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+
+/* ===== Utility ===== */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tag-red { background: var(--red-light); color: var(--red); }
+.tag-green { background: var(--green-light); color: var(--green); }
+.tag-gold { background: var(--gold-light); color: var(--gold); }
+
+.mb-6 { margin-bottom: 6px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-14 { margin-bottom: 14px; }
+.mb-18 { margin-bottom: 18px; }
+.mt-8 { margin-top: 8px; }
+.text-center { text-align: center; }
+.text-sm { font-size: 13px; }
+.text-muted { color: var(--ink-muted); }
+.fw-600 { font-weight: 600; }
+.color-green { color: var(--green); }
+.color-red { color: var(--red); }
+.color-gold { color: var(--gold); }
+
+/* ===== Green Glow Highlight (荧光笔) ===== */
+.glow-highlight {
+  background: linear-gradient(180deg, transparent 55%, rgba(46,125,91,0.18) 55%);
+  padding: 0 2px;
+}
+
+/* ===== Book Page Colors ===== */
+.page-1 { background: linear-gradient(135deg, #E8F5E9 0%, #FFFDE7 100%); }
+.page-2 { background: linear-gradient(135deg, #FFF3E0 0%, #FFF8E1 100%); }
+.page-3 { background: linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%); }
+.page-4 { background: linear-gradient(135deg, #FCE4EC 0%, #FFF3E0 100%); }
+</style>
+</head>
+<body>
+
+<!-- ===== Top Navigation ===== -->
+<nav class="top-nav" id="topNav">
+  <div class="nav-inner">
+    <a class="nav-item active" href="#sec1" data-sec="sec1">这是什么地方</a>
+    <a class="nav-item" href="#sec2" data-sec="sec2">去之前先知道</a>
+    <a class="nav-item" href="#sec3" data-sec="sec3">故事讲给孩子听</a>
+    <a class="nav-item" href="#sec4" data-sec="sec4">和孩子聊一聊</a>
+    <a class="nav-item" href="#sec5" data-sec="sec5">小小探险家</a>
+    <a class="nav-item" href="#sec-photo" data-sec="sec-photo">打卡拍照</a>
+    <a class="nav-item" href="#sec6" data-sec="sec6">翻开小书</a>
+    <a class="nav-item" href="#sec7" data-sec="sec7">到了现场</a>
+    <a class="nav-item" href="#sec8" data-sec="sec8">延伸与关联</a>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<div class="hero">
+  <div class="hero-title">根芽·亲子探索助手</div>
+  <div class="hero-sub">冶底岱庙探索攻略包</div>
+  <span class="hero-badge">全国重点文物保护单位</span>
+</div>
+
+<!-- ===== Section 1: 这是什么地方 ===== -->
+<div class="section" id="sec1">
+  <h2 class="section-title"><span class="emoji">🏛️</span>这是什么地方</h2>
+
+  <div class="card mb-14">
+    <p>岱庙是祭祀泰山神（东岳大帝）的庙宇。泰山古称"岱"，所以叫岱庙。<strong>全中国除了山东泰山本部之外，只有泽州冶底这一座岱庙。</strong></p>
+    <p>冶底村位于古代太行商道的关键节点，约建于春秋战国时期，西汉开始冶铁，明清鼎盛。</p>
+  </div>
+
+  <div class="name-card mb-14">
+    <div class="label">📍 地址</div>
+    <div class="value">山西省晋城市泽州县南村镇冶底村</div>
+    <div class="label">🏷️ 级别</div>
+    <div class="value">第五批全国重点文物保护单位（2001年）</div>
+    <div class="label">🕐 年代</div>
+    <div class="value">最晚北宋已有，距今至少940多年</div>
+    <div class="label">📐 面积</div>
+    <div class="value">占地约3720平方米</div>
+    <div class="label">⏱️ 建议</div>
+    <div class="value">游览1.5-2小时</div>
+  </div>
+
+  <div class="card-title mb-6">🌟 核心看点一览</div>
+  <table class="highlights-table">
+    <thead><tr><th>看点</th><th>震撼指数</th></tr></thead>
+    <tbody>
+      <tr><td>银杏王</td><td><span class="stars">★★★★★</span></td></tr>
+      <tr><td>金代舞楼</td><td><span class="stars">★★★★★</span></td></tr>
+      <tr><td>宋代正殿</td><td><span class="stars">★★★★★</span></td></tr>
+      <tr><td>鱼沼</td><td><span class="stars">★★★★</span></td></tr>
+      <tr><td>维纳狮</td><td><span class="stars">★★★</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== Section 2: 去之前先知道 ===== -->
+<div class="section" id="sec2">
+  <h2 class="section-title"><span class="emoji">📋</span>去之前先知道</h2>
+
+  <div class="card mb-14">
+    <div class="card-title">🚗 交通</div>
+    <p>自驾导航"冶底岱庙"，从晋城市区约30分钟，庙前免费停车。</p>
+    <p>公交16路到南村换佛头线（建议自驾）</p>
+  </div>
+
+  <div class="card mb-14">
+    <div class="card-title">🎫 门票</div>
+    <p><strong style="color:var(--green); font-size:18px;">免费</strong></p>
+  </div>
+
+  <div class="card mb-14">
+    <div class="card-title">🕐 开放时间</div>
+    <p><span class="tag tag-green">夏季</span> 7:50-18:40（5/1-8/30）</p>
+    <p><span class="tag tag-gold">冬季</span> 8:00-17:30（10/1-次年4/30）</p>
+    <p>📞 联系电话：0356-2055001</p>
+  </div>
+
+  <div class="highlight-card mb-14">
+    <strong>💡 建议上午8:00-9:30到达</strong>，光线好人少
+  </div>
+
+  <div class="card mb-14">
+    <div class="card-title">🎒 建议带</div>
+    <p>水壶、遮阳帽、任务卡打印件、一支笔</p>
+  </div>
+
+  <div class="card-title mb-6">🗺️ 推荐路线时间轴（约1.5-2小时）</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="time">0-10 min</div>
+      <div class="place">庙前广场</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">10-25 min</div>
+      <div class="place">一进院·银杏王</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">25-40 min</div>
+      <div class="place">鱼沼</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">40-70 min</div>
+      <div class="place">舞楼</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">70-90 min</div>
+      <div class="place">天齐殿</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">90-105 min</div>
+      <div class="place">院内找彩蛋</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">105-120 min</div>
+      <div class="place">清化古街</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== Section 3: 故事讲给孩子听 ===== -->
+<div class="section" id="sec3">
+  <h2 class="section-title"><span class="emoji">📖</span>故事讲给孩子听</h2>
+
+  <div class="story-card">
+    <div class="story-title">🌳 6200岁的银杏树奶奶</div>
+    <div class="story-body">在夏朝还没出现的时候，这棵小银杏树就已经发芽了。它站了6200年，见过朝代兴起又消失，见过秦始皇路过，见过无数人在它脚下乘凉。更神奇的是，她是一棵"树妈妈"，没有"树爸爸"在身边，却能自己结出果子来——就像有些人天生就有特别的本领一样！你知道银杏为什么又叫"公孙树"吗？因为爷爷种下树，孙子才能吃到果实，生长特别特别慢。但这棵树已经长了6200年，比咱们中华文明有文字的历史还要长两倍呢！</div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">🎭 不用一颗钉子的戏台</div>
+    <div class="story-body">870年前，工匠们建这座戏台时，一块铁钉都没用。他们像拼乐高一样，让木头和木头自己咬在一起——凸出来的部分插进凹进去的部分，严丝合缝。870年过去了，钉子会生锈变脆，但木头之间的咬合不会！最厉害的是头顶上的"八卦藻井"，8个面的木架子，站在中间喊一句话，声音会像变魔法一样传到每个角落。在没有麦克风的年代，这就是天然的扩音器。你现在去站在那里试一试，听听自己的回声！</div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">🏠 900年前的屋顶</div>
+    <div class="story-body">抬头看天齐殿的屋顶，大部分瓦片是宋朝工匠一片一片铺上去的——你看到的，就是900多年前北宋工匠亲手放上去的原装屋顶！这栋殿里有4根大石柱，每根柱子上都刻着"宋元丰三年"（也就是公元1080年）的字样。工匠们为了让殿里面更宽敞，还用了"移柱法"——把本该在中间的柱子挪到旁边去，这在当时是极其大胆的设计，算错一点房子就塌了！宋代工匠的力学计算能力，真的很厉害。</div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">🦁 没有胳膊的石狮子</div>
+    <div class="story-body">门口两只石狮子从清朝乾隆年间（1756年）就站在这里了，已经270年。虽然它们的前臂被锯掉了，但依然稳稳地站在基座上，体态威严又憨态可掬。大家亲切地叫它们"东方维纳狮"——就像国外那个断臂维纳斯一样。你知道为什么残缺反而让人觉得更美吗？因为不完整会让人发挥想象力——就像断臂维纳斯，你总会想她的手原来是什么姿态。残缺也说明文物经历了时间的考验，更让人敬畏。</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== Section 4: 和孩子聊一聊 ===== -->
+<div class="section" id="sec4">
+  <h2 class="section-title"><span class="emoji">💬</span>和孩子聊一聊</h2>
+
+  <div class="question-card">
+    <div class="q-text"><span class="q-num">1</span>如果这棵银杏树能说话，它6200年来最想告诉你什么？</div>
+    <div class="q-hint">它见过夏朝的祭祀、秦朝的军队、宋朝的工匠……它一定有很多故事。你觉得它最想分享的是哪个时代的故事？如果你是这棵树，你想对来参观的小朋友说什么？</div>
+  </div>
+
+  <div class="question-card">
+    <div class="q-text"><span class="q-num">2</span>为什么古人建东西不用钉子，反而比用钉子的还结实？</div>
+    <div class="q-hint">钉子是铁的，会生锈、会变脆。但木头和木头"咬合"在一起，只要不腐烂，可以保持几百年甚至上千年。你觉得"绑在一起"和"长在一起"，哪个更牢固？生活中有没有类似的例子？</div>
+  </div>
+
+  <div class="question-card">
+    <div class="q-text"><span class="q-num">3</span>如果你要给岱庙设计一个新景点，你会设计什么？</div>
+    <div class="q-hint">可以是一个让游客参与体验的项目，也可以是一个新的雕塑或者花园。你会用古代的建筑材料还是现代的？为什么？如果岱庙因为你设计的景点变得更受欢迎，你觉得最关键的是什么？</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== Section 5: 小小探险家的任务 ===== -->
+<div class="section" id="sec5">
+  <h2 class="section-title"><span class="emoji">🔎</span>小小探险家的任务</h2>
+
+  <div class="progress-wrap">
+    <div class="progress-label">任务完成进度</div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="progress-text" id="progressText">0/8 已完成</div>
+  </div>
+
+  <div class="task-card" id="task1">
+    <div class="task-header">
+      <input type="checkbox" class="task-checkbox" id="ck1" onchange="toggleTask(1)">
+      <div class="task-title">🔍 八卦藻井探秘</div>
+    </div>
+    <div class="task-desc">找到舞楼上的八卦藻井，数一数有几个面？站在正中间大声说一句话，能听到回声吗？<br>发现<span class="task-input" contenteditable="true" data-task="1a"></span>个面，回声<span class="task-input" contenteditable="true" data-task="1b"></span></div>
+  </div>
+
+  <div class="task-card" id="task2">
+    <div class="task-header">
+      <input type="checkbox" class="task-checkbox" id="ck2" onchange="toggleTask(2)">
+      <div class="task-title">🖐 用手量古建</div>
+    </div>
+    <div class="task-desc">用手掌宽度量一根石柱的宽度，再用量步子的方式量舞楼的边长。<br>石柱宽=<span class="task-input" contenteditable="true" data-task="2a"></span>掌，舞楼边长=<span class="task-input" contenteditable="true" data-task="2b"></span>步</div>
+  </div>
+
+  <div class="task-card" id="task3">
+    <div class="task-header">
+      <input type="checkbox" class="task-checkbox" id="ck3" onchange="toggleTask(3)">
+      <div class="task-title">🐉 龙的家族</div>
+    </div>
+    <div class="task-desc">在庙内寻找不同形态的龙——鳄身龙、蟒身龙、三爪龙、四爪龙、五爪龙，找到几种？<br>找到了<span class="task-input" contenteditable="true" data-task="3a"></span>种龙</div>
+  </div>
+
+  <div class="task-card" id="task4">
+    <div class="task-header">
+      <input type="checkbox" class="task-checkbox" id="ck4" onchange="toggleTask(4)">
+      <div class="task-title">🌳 银杏王测量</div>
+    </div>
+    <div class="task-desc">几个人手拉手围银杏树，需要几个人才能围一圈？用步测法量一下树冠的直径。<br><span class="task-input" contenteditable="true" data-task="4a"></span>人围一圈，树冠直径约<span class="task-input" contenteditable="true" data-task="4b"></span>步</div>
+  </div>
+
+  <div class="task-card" id="task5">
+    <div class="task-header">
+      <input type="checkbox" class="task-checkbox" id="ck5" onchange="toggleTask(5)">
+      <div class="task-title">🏠 宋代瓦片大搜索</div>
+    </div>
+    <div class="task-desc">站在天齐殿前，抬头看屋顶，试着找出哪些瓦片颜色更深更古老。<br>宋代原物瓦片颜色更<span class="task-input" contenteditable="true" data-task="5a"></span></div>
+  </div>
+
+  <div class="task-card" id="task6">
+    <div class="task-header">
+      <input type="checkbox" class="task-checkbox" id="ck6" onchange="toggleTask(6)">
+      <div class="task-title">🌿 人字形柏树之谜</div>
+    </div>
+    <div class="task-desc">找到两棵合二为一的古桧柏，猜猜是自然还是人工的？<br>我猜是<span class="task-input" contenteditable="true" data-task="6a"></span>，因为<span class="task-input" contenteditable="true" data-task="6b"></span></div>
+  </div>
+
+  <div class="task-card" id="task7">
+    <div class="task-header">
+      <input type="checkbox" class="task-checkbox" id="ck7" onchange="toggleTask(7)">
+      <div class="task-title">🔊 声音实验</div>
+    </div>
+    <div class="task-desc">站在舞楼正中间，拍手或说话，感受回声效果。<br>声音在<span class="task-input" contenteditable="true" data-task="7a"></span>位置回声最大</div>
+  </div>
+
+  <div class="task-card" id="task8">
+    <div class="task-header">
+      <input type="checkbox" class="task-checkbox" id="ck8" onchange="toggleTask(8)">
+      <div class="task-title">🦁 维纳狮观察</div>
+    </div>
+    <div class="task-desc">仔细观察门前石狮子，虽然前臂缺失，还能看出哪些细节？<br>我注意到的细节：<span class="task-input" contenteditable="true" data-task="8a"></span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== Section: 打卡拍照 ===== -->
+<div class="section" id="sec-photo">
+  <h2 class="section-title"><span class="emoji">📸</span>打卡拍照</h2>
+  <p style="font-size:14px;color:var(--ink-light);margin-bottom:4px;">到了现场，别忘了在这些地方留影纪念！点击打卡。</p>
+
+  <div class="photo-progress-wrap">
+    <div class="progress-label">打卡进度</div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="photoProgressFill" style="width:0%"></div>
+    </div>
+    <div class="progress-text" id="photoProgressText">0/8 已打卡</div>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-card" onclick="togglePhoto(this,'p1')">
+      <span class="photo-emoji">🌳</span>
+      <div class="photo-name">银杏王前合影</div>
+      <div class="photo-tip">站在树下仰拍，拍出6200年的震撼感</div>
+    </div>
+    <div class="photo-card" onclick="togglePhoto(this,'p2')">
+      <span class="photo-emoji">🎭</span>
+      <div class="photo-name">金代舞楼</div>
+      <div class="photo-tip">在戏台正前方拍摄八卦藻井</div>
+    </div>
+    <div class="photo-card" onclick="togglePhoto(this,'p3')">
+      <span class="photo-emoji">🏛️</span>
+      <div class="photo-name">天齐殿正门</div>
+      <div class="photo-tip">拍宋代石柱与覆莲柱础的细节</div>
+    </div>
+    <div class="photo-card" onclick="togglePhoto(this,'p4')">
+      <span class="photo-emoji">🦁</span>
+      <div class="photo-name">东方维纳狮</div>
+      <div class="photo-tip">和断臂石狮子来个创意合影</div>
+    </div>
+    <div class="photo-card" onclick="togglePhoto(this,'p5')">
+      <span class="photo-emoji">💧</span>
+      <div class="photo-name">鱼沼池边</div>
+      <div class="photo-tip">拍翠竹古柏倒映水中的画面</div>
+    </div>
+    <div class="photo-card" onclick="togglePhoto(this,'p6')">
+      <span class="photo-emoji">🐉</span>
+      <div class="photo-name">龙纹石刻</div>
+      <div class="photo-tip">找到不同形态的龙，拍下来数一数</div>
+    </div>
+    <div class="photo-card" onclick="togglePhoto(this,'p7')">
+      <span class="photo-emoji">🌿</span>
+      <div class="photo-name">人字形桧柏</div>
+      <div class="photo-tip">拍两棵树合二为一的奇观</div>
+    </div>
+    <div class="photo-card" onclick="togglePhoto(this,'p8')">
+      <span class="photo-emoji">🛤️</span>
+      <div class="photo-name">清化古街</div>
+      <div class="photo-tip">在千年古街上来一张全景留念</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== Section 6: 翻开这本小书 ===== -->
+<div class="section" id="sec6">
+  <h2 class="section-title"><span class="emoji">📚</span>翻开这本小书</h2>
+
+  <div class="book-container" id="bookContainer">
+    <div class="book-page page-1" data-page="0">
+      <div class="page-emoji">🌳</div>
+      <div class="page-quote">"很久很久以前，有一颗小种子落到了这里……"</div>
+      <div class="page-text">那是6200年前，小银杏树刚刚发芽，那时候连文字都还没有呢！</div>
+    </div>
+    <div class="book-page page-2" data-page="1" style="transform: rotateY(180deg);">
+      <div class="page-emoji">🏗️</div>
+      <div class="page-quote">"叮叮当当，工匠们来了！"</div>
+      <div class="page-text">900多年前的宋朝工匠，不用一颗钉子，就搭起了一座大戏台。木头和木头手拉手，870年都不分开！</div>
+    </div>
+    <div class="book-page page-3" data-page="2" style="transform: rotateY(180deg);">
+      <div class="page-emoji">🐉</div>
+      <div class="page-quote">"嘘——你看到龙了吗？"</div>
+      <div class="page-text">庙里藏了好多龙哦！有的像鳄鱼，有的像蟒蛇，有的三个爪子，有的五个爪子。快来数一数！</div>
+    </div>
+    <div class="book-page page-4" data-page="3" style="transform: rotateY(180deg);">
+      <div class="page-emoji">🦁</div>
+      <div class="page-quote">"石狮子在对你笑呢！"</div>
+      <div class="page-text">虽然它们没有了胳膊，但依然站得直直的，已经站了270年啦！它们叫"东方维纳狮"，是不是很酷？</div>
+    </div>
+  </div>
+
+  <div class="book-nav">
+    <button class="book-btn" id="bookPrev" onclick="bookFlip(-1)">◀</button>
+    <div class="book-dots" id="bookDots">
+      <div class="book-dot active" data-dot="0"></div>
+      <div class="book-dot" data-dot="1"></div>
+      <div class="book-dot" data-dot="2"></div>
+      <div class="book-dot" data-dot="3"></div>
+    </div>
+    <button class="book-btn" id="bookNext" onclick="bookFlip(1)">▶</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== Section 7: 到了现场你会看到 ===== -->
+<div class="section" id="sec7">
+  <h2 class="section-title"><span class="emoji">👀</span>到了现场你会看到</h2>
+
+  <!-- 看点一 -->
+  <div class="knowledge-item" id="k1">
+    <div class="knowledge-header" onclick="toggleKnowledge('k1')">
+      <span class="kh-title">🌳 看点一：6200年银杏王</span>
+      <span class="kh-arrow">▶</span>
+    </div>
+    <div class="knowledge-body">
+      <div class="knowledge-body-inner">
+        <p><span class="glow-highlight">山西省最大银杏</span>，高25.4米（约8层楼高），胸径3.25米（一个人抱不过来），盘根周长约14米，树冠东西13.1米、南北14.6米。</p>
+        <p><strong>雌雄同株独自结果</strong>：银杏一般需要雌雄两株才能结果，但这棵树只有雌性，却能单独结果。可能在很久以前发生了特殊变异，让它自己就能完成授粉。就像有些人天生就有特别的本领一样！</p>
+        <p><strong>先有树后有庙</strong>：树龄约6200年，而岱庙距今最多940多年。树比庙老至少1000年以上！</p>
+        <p><strong>比中国历史还古老</strong>：这棵树发芽时（约公元前4200年），中国连夏朝都还没有，文字都没发明。6200年大约是中华文明史的2倍——这棵树见过中国从没有文字到文字、从部落到帝国的整个过程。</p>
+        <p><strong>秦始皇也来拜树</strong>：相传从秦代就在此处，秦始皇东行泰山祭天路过必焚香祭拜。</p>
+        <p><strong>"公孙树"</strong>：银杏又叫公孙树——爷爷种树，孙子才能吃到果实，因为生长极慢。</p>
+        <div class="fun-fact">💡 数学联动：树冠面积约150平方米（π×6.55×7.3），相当于一个半篮球场！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 看点二 -->
+  <div class="knowledge-item" id="k2">
+    <div class="knowledge-header" onclick="toggleKnowledge('k2')">
+      <span class="kh-title">🎭 看点二：金代舞楼（1157年）</span>
+      <span class="kh-arrow">▶</span>
+    </div>
+    <div class="knowledge-body">
+      <div class="knowledge-body-inner">
+        <p><span class="glow-highlight">中国最古老戏台之一，距今870年</span></p>
+        <div class="sub-title">四个震撼细节：</div>
+        <p>① <strong>不用一颗铁钉！</strong>全部靠榫卯咬合——木头和木头之间精密拼接，870年不倒。榫卯就像积木的凹凸接口——一块木头凸出来，另一块凹进去，严丝合缝地咬合。钉子会生锈变脆，但木头之间的咬合不会。故宫、天坛也都是这样建的！</p>
+        <p>② <strong>八卦藻井</strong>：正八边形木构架，天然形成扩音结构。站在台上唱戏，台下每个角落都听得清清楚楚。正八边形每个内角=135°。舞楼平面是正方形（边长7米），面积=49平方米。八卦藻井的八面结构能让声音来回反射放大，就像天然的扩音器！</p>
+        <p>③ <strong>"上下不同代"</strong>：下半部分（台基、石柱）是金代原物，上半部分（斗拱、屋架）是元明修缮的——一栋楼看两个朝代。</p>
+        <p>④ <strong>石柱的秘密</strong>：东北角石柱刻有花草童子图案，其余三根素面——说明不同时期修缮留下的历史痕迹。</p>
+        <div class="fun-fact">💡 知识延伸：榫卯原理像积木凹凸接口；八卦藻井内角135°，正方形面积49㎡</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 看点三 -->
+  <div class="knowledge-item" id="k3">
+    <div class="knowledge-header" onclick="toggleKnowledge('k3')">
+      <span class="kh-title">🏠 看点三：宋代天齐殿（1080年）</span>
+      <span class="kh-arrow">▶</span>
+    </div>
+    <div class="knowledge-body">
+      <div class="knowledge-body-inner">
+        <p><span class="glow-highlight">距今946年，屋顶85%以上瓦片为宋代原物</span></p>
+        <p>北宋元丰三年（1080年）重修，面阔三间，进深六椽，前一间为走廊。最牛的数据：屋顶85%以上的瓦片是宋代原物！你看到的屋顶，绝大部分就是近千年前北宋工匠一片一片铺上去的。</p>
+        <p><strong>方形抹角石柱</strong>：殿前四根青黑色石柱，把方形柱子的四个角削掉了，刻着"宋元丰三年"题记。</p>
+        <p><strong>覆莲形柱础</strong>：柱础像一朵倒扣的莲花，一米见方——这是宋代建筑的典型特征。</p>
+        <p><strong>"移柱法"</strong>：为了扩大室内空间，工匠把本该在中间的柱子挪到了旁边，这在宋代是极其大胆的设计！就像教室中间的柱子挡住视线一样，工匠想让大殿里面更宽敞，就把中间的柱子移开。但这很危险——稍微算错一点房子就塌了！宋代工匠敢这样做，说明他们的力学计算非常厉害。</p>
+        <p><strong>金代石刻门框</strong>：上面线刻着龙、狮、菊花、莲花、牡丹、童子，刀法精湛。</p>
+        <div class="fun-fact">💡 数学联动：2026-1080=946年。如果屋顶一共有2000片瓦，那宋代原物就是2000×85%=1700片！也就是说，你抬头看到的大部分屋顶，就是900多年前的北宋工匠亲手铺上去的。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 看点四 -->
+  <div class="knowledge-item" id="k4">
+    <div class="knowledge-header" onclick="toggleKnowledge('k4')">
+      <span class="kh-title">💧 看点四：鱼沼</span>
+      <span class="kh-arrow">▶</span>
+    </div>
+    <div class="knowledge-body">
+      <div class="knowledge-body-inner">
+        <p>位于一进院中轴线上，被称为北方园林建筑的<span class="glow-highlight">"活化石"</span>。</p>
+        <p><strong>最神奇的是</strong>：池水水位的变化可以预判当年是干旱还是洪涝——当地村民世代依赖这个天然"气象站"。</p>
+        <p>鱼沼和地下水位相连。如果地下水丰富，池水就高；地下水少，池水就低。而地下水又和降雨量有关——所以池水高低确实能反映未来的旱涝趋势！</p>
+        <p>潭边翠竹古柏相依，形成"庙中有园、园中有庙"的罕见景观。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 看点五 -->
+  <div class="knowledge-item" id="k5">
+    <div class="knowledge-header" onclick="toggleKnowledge('k5')">
+      <span class="kh-title">🦁 看点五：东方维纳狮</span>
+      <span class="kh-arrow">▶</span>
+    </div>
+    <div class="knowledge-body">
+      <div class="knowledge-body-inner">
+        <p>庙门前一对石狮子铸造于乾隆二十一年（1756年），距今270年。两只石狮子的前臂被锯掉了，但依然稳立基座上。因为残缺，反而被网友亲切称为<span class="glow-highlight">"东方维纳狮"</span>——对标断臂维纳斯。别看缺了胳膊，体态依然威严又憨态可掬。</p>
+        <p><strong>思考题</strong>：为什么文物残缺了反而让人觉得更美？</p>
+        <p>这是美学里的"残缺美"——不完整反而让人发挥想象。就像断臂维纳斯让人想象她的手原来是什么姿态。残缺也说明文物经历了时间的考验，更让人敬畏。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏彩蛋 -->
+  <div class="knowledge-item" id="k6">
+    <div class="knowledge-header" onclick="toggleKnowledge('k6')">
+      <span class="kh-title">🥚 隐藏彩蛋</span>
+      <span class="kh-arrow">▶</span>
+    </div>
+    <div class="knowledge-body">
+      <div class="knowledge-body-inner">
+        <p><strong>"人"字形桧柏</strong>：庙内两株古桧柏，树干刚出土时分开两棵，长到一定高度后竟然合二为一，整体形成一个"人"字。至今是个谜！</p>
+        <p><strong>蝎形村</strong>：冶底村从高处俯瞰像一只蝎子！下次可以带无人机飞一下。</p>
+        <p><strong>清化古街</strong>：冶底村有一条千年古街叫"清化街"。古代太行山南北商贸通道经过这里，终点是河南清化镇，沿途所有村子主街都叫"清化街"。</p>
+        <p><strong>各种龙</strong>：庙内石雕有鳄身龙、蟒身龙、三爪龙、四爪龙、五爪龙等多种形态，是研究中国龙文化演变的珍贵资料。数一数一共几种？</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 古代测量工具 -->
+  <div class="knowledge-item" id="k7">
+    <div class="knowledge-header" onclick="toggleKnowledge('k7')">
+      <span class="kh-title">📐 古代测量工具：规、矩、准、绳</span>
+      <span class="kh-arrow">▶</span>
+    </div>
+    <div class="knowledge-body">
+      <div class="knowledge-body-inner">
+        <table class="info-table">
+          <thead><tr><th>工具</th><th>功能</th><th>原理</th><th>岱庙对照</th></tr></thead>
+          <tbody>
+            <tr><td>规</td><td>画圆</td><td>类似圆规</td><td>龙泉井井口、八卦藻井</td></tr>
+            <tr><td>矩</td><td>画直角/方形</td><td>L形曲尺</td><td>天齐殿正方形平面</td></tr>
+            <tr><td>准</td><td>测水平</td><td>水永远是平的</td><td>舞楼台基基本水平</td></tr>
+            <tr><td>绳</td><td>测垂直/画直线</td><td>重物悬垂=绝对垂直</td><td>四根石柱946年还笔直</td></tr>
+          </tbody>
+        </table>
+        <div class="sub-title">🤔 冷知识</div>
+        <p>传说大禹治水时就全用上了，司马迁在《史记》里写大禹："左准绳，右规矩"。</p>
+        <p>现在我们天天说的"规矩""准绳""权衡"，全都是从测量工具变成了做人道理！</p>
+        <p>"丈夫"这个词——周代男子身高约8尺≈一丈左右，所以成年男子叫"丈夫"，意思是"够了一丈的人"。</p>
+        <div class="sub-title">📏 古代长度单位</div>
+        <table class="info-table">
+          <thead><tr><th>单位</th><th>怎么来的</th><th>换算</th></tr></thead>
+          <tbody>
+            <tr><td>寸</td><td>手腕到中指指尖的距离</td><td>10分=1寸</td></tr>
+            <tr><td>尺</td><td>小臂（手腕到手肘）的长度</td><td>10寸=1尺</td></tr>
+            <tr><td>丈</td><td>—</td><td>10尺=1丈</td></tr>
+            <tr><td>步</td><td>左右脚各迈一次</td><td>1步=6尺（秦汉）</td></tr>
+            <tr><td>寻</td><td>两臂平伸的长度</td><td>1寻=8尺</td></tr>
+            <tr><td>里</td><td>—</td><td>300步=1里</td></tr>
+          </tbody>
+        </table>
+        <div class="sub-title">📏 朝代尺长变化</div>
+        <table class="info-table">
+          <thead><tr><th>朝代</th><th>一尺约</th></tr></thead>
+          <tbody>
+            <tr><td>周代</td><td>16cm</td></tr>
+            <tr><td>汉代</td><td>23cm</td></tr>
+            <tr><td>唐代</td><td>31cm</td></tr>
+            <tr><td>宋代</td><td>31cm</td></tr>
+            <tr><td>明清</td><td>32cm</td></tr>
+          </tbody>
+        </table>
+        <p class="mt-8">同一个"三尺"，不同朝代差一倍！周代三尺≈48cm，明清三尺≈96cm。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== Section 8: 延伸与关联 ===== -->
+<div class="section" id="sec8">
+  <h2 class="section-title"><span class="emoji">🔗</span>延伸与关联</h2>
+
+  <div class="card-title mb-6">🤔 再想一想</div>
+
+  <div class="question-card">
+    <div class="q-text"><span class="q-num">1</span>岱庙里用了这么多测量工具，如果没有这些工具，古人还能建出这么精确的建筑吗？</div>
+    <div class="q-hint">古人用身体当尺子——寸是手指长度，尺是小臂长度，寻是两臂展开的长度。你觉得用身体量准吗？为什么他们量出来的东西几百年都不歪？</div>
+  </div>
+
+  <div class="question-card">
+    <div class="q-text"><span class="q-num">2</span>银杏树被称为"活化石"，还有哪些生物也是活化石？它们为什么能存活这么久？</div>
+    <div class="q-hint">银杏是冰川时期幸存的古老树种，被称为植物界的"大熊猫"。类似的还有水杉、珙桐等。想想看，它们经历了多少气候变化、朝代更替依然屹立不倒？</div>
+  </div>
+
+  <div class="question-card">
+    <div class="q-text"><span class="q-num">3</span>榫卯结构不用钉子比钉子还结实，现代建筑中还有哪些古老智慧的影子？</div>
+    <div class="q-hint">故宫、天坛、应县木塔……都是榫卯结构的杰作。现代建筑虽然用钢筋混凝土，但很多设计理念——比如如何分散力量、如何抗震——和古人的智慧是相通的。</div>
+  </div>
+
+  <div class="card-title mb-6 mt-8">🧭 探索更多</div>
+
+  <div class="extend-card">
+    <div class="ec-title">📖 书目推荐</div>
+    <div class="ec-item">《中国古代建筑》——了解榫卯、斗拱等古建知识，适合亲子共读</div>
+    <div class="ec-item">《银杏的故事》——了解银杏这种"活化石"植物的前世今生</div>
+    <div class="ec-item">《中国龙的故事》——对照岱庙内各种形态的龙来阅读</div>
+    <div class="ec-item">《中国古代测量史》——从规矩准绳到现代测量工具的发展</div>
+    <div class="ec-item">《山西古建筑地图》——山西是古建大省，可以按图索骥</div>
+  </div>
+
+  <div class="extend-card">
+    <div class="ec-title">🎬 纪录片/视频</div>
+    <div class="ec-item">《中国古代建筑》系列——了解榫卯、斗拱等结构</div>
+    <div class="ec-item">央视《中国古建筑》——央视出品，适合家长先学习</div>
+    <div class="ec-item">B站搜索"山西古建筑"——有很多实地探访视频</div>
+    <div class="ec-item">B站搜索"榫卯结构"——3D动画演示，孩子一看就懂</div>
+  </div>
+
+  <div class="extend-card">
+    <div class="ec-title">🏛️ 相关探索</div>
+    <div class="ec-item">山西是古建大省，可以继续探索：</div>
+    <div class="ec-item">🏯 <strong>佛光寺</strong>（五台山）——唐代木构建筑，梁思成发现的"中国第一国宝"</div>
+    <div class="ec-item">🗼 <strong>应县木塔</strong>——世界最高最古老的木塔，纯榫卯结构，968年历史</div>
+    <div class="ec-item">🏔️ <strong>悬空寺</strong>（大同）——挂在悬崖上的寺庙，1500年历史</div>
+    <div class="ec-item">🐉 <strong>永乐宫</strong>（运城）——元代壁画巅峰，可以和岱庙的龙纹石刻对比</div>
+  </div>
+
+  <div class="card-title mb-6 mt-8">📜 相关故事传说</div>
+
+  <div class="story-card">
+    <div class="story-title">⚡ 秦始皇与银杏树</div>
+    <div class="story-body">相传秦始皇泰山封禅路经冶底，见此古木参天，遂焚香祭拜。那时候这棵树已经两千多岁了，连秦始皇都要对它行礼！</div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">🌊 大禹治水"左准绳，右规矩"</div>
+    <div class="story-body">传说大禹治水时，左手拿准绳测水平垂直，右手拿规和矩画圆画方。司马迁在《史记》里就是这么写的——测量工具自古就是治国的利器！</div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">🔥 "冶"字的由来</div>
+    <div class="story-body">冶底村的"冶"字，来自西汉时期的冶铁传统。这里曾是太行山区重要的冶铁基地，铁器远销各地，村庄因冶铁而兴。</div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">🐎 冶底商帮往事</div>
+    <div class="story-body">明清时期，冶底村是太行商道上的重镇。当地有句俗语："上七里、下八里，不住犁川住冶底"——商旅宁愿多走几里路也要住在冶底，可见当年多么繁华！</div>
+  </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<div class="footer">
+  根芽·亲子探索助手 — 冶底岱庙探索攻略包<br>
+  让每一次出行，都成为成长的种子 🌱
+</div>
+
+<!-- ===== Back to Top ===== -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ===== Navigation Highlight =====
+const sections = ['sec1','sec2','sec3','sec4','sec5','sec-photo','sec6','sec7','sec8'];
+const navItems = document.querySelectorAll('.nav-item');
+
+function updateNav() {
+  let current = '';
+  for (const id of sections) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 80) current = id;
+  }
+  navItems.forEach(n => {
+    n.classList.toggle('active', n.dataset.sec === current);
+  });
+  // scroll nav into view
+  const activeNav = document.querySelector('.nav-item.active');
+  if (activeNav) {
+    activeNav.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+
+// ===== Back to Top =====
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+
+// ===== Task Checkbox & localStorage =====
+const TOTAL_TASKS = 8;
+
+function loadTasks() {
+  const saved = JSON.parse(localStorage.getItem('yedi_tasks') || '{}');
+  for (let i = 1; i <= TOTAL_TASKS; i++) {
+    const ck = document.getElementById('ck' + i);
+    const card = document.getElementById('task' + i);
+    if (saved['ck' + i]) {
+      ck.checked = true;
+      card.classList.add('completed');
+    }
+  }
+  // load input values
+  const inputs = JSON.parse(localStorage.getItem('yedi_inputs') || '{}');
+  document.querySelectorAll('.task-input').forEach(el => {
+    const key = el.dataset.task;
+    if (inputs[key]) el.textContent = inputs[key];
+  });
+  updateProgress();
+}
+
+function toggleTask(n) {
+  const ck = document.getElementById('ck' + n);
+  const card = document.getElementById('task' + n);
+  card.classList.toggle('completed', ck.checked);
+  // save
+  const saved = JSON.parse(localStorage.getItem('yedi_tasks') || '{}');
+  saved['ck' + n] = ck.checked;
+  localStorage.setItem('yedi_tasks', JSON.stringify(saved));
+  updateProgress();
+}
+
+function updateProgress() {
+  const saved = JSON.parse(localStorage.getItem('yedi_tasks') || '{}');
+  let done = 0;
+  for (let i = 1; i <= TOTAL_TASKS; i++) {
+    if (saved['ck' + i]) done++;
+  }
+  document.getElementById('progressFill').style.width = (done / TOTAL_TASKS * 100) + '%';
+  document.getElementById('progressText').textContent = done + '/' + TOTAL_TASKS + ' 已完成';
+}
+
+// save input values on blur
+document.querySelectorAll('.task-input').forEach(el => {
+  el.addEventListener('blur', () => {
+    const inputs = JSON.parse(localStorage.getItem('yedi_inputs') || '{}');
+    inputs[el.dataset.task] = el.textContent;
+    localStorage.setItem('yedi_inputs', JSON.stringify(inputs));
+  });
+});
+
+loadTasks();
+
+// ===== Photo Check-in & localStorage =====
+const TOTAL_PHOTOS = 8;
+
+function loadPhotos() {
+  const saved = JSON.parse(localStorage.getItem('yedi_photos') || '{}');
+  const cards = document.querySelectorAll('.photo-card');
+  let done = 0;
+  cards.forEach((card, i) => {
+    const key = 'p' + (i + 1);
+    if (saved[key]) {
+      card.classList.add('checked');
+      done++;
+    }
+  });
+  updatePhotoProgress(done);
+}
+
+function togglePhoto(card, key) {
+  card.classList.toggle('checked');
+  const saved = JSON.parse(localStorage.getItem('yedi_photos') || '{}');
+  saved[key] = card.classList.contains('checked');
+  localStorage.setItem('yedi_photos', JSON.stringify(saved));
+  const done = Object.values(saved).filter(Boolean).length;
+  updatePhotoProgress(done);
+}
+
+function updatePhotoProgress(done) {
+  document.getElementById('photoProgressFill').style.width = (done / TOTAL_PHOTOS * 100) + '%';
+  document.getElementById('photoProgressText').textContent = done + '/' + TOTAL_PHOTOS + ' 已打卡';
+}
+
+loadPhotos();
+
+// ===== Picture Book =====
+let currentPage = 0;
+const totalPages = 4;
+const pages = document.querySelectorAll('.book-page');
+const dots = document.querySelectorAll('.book-dot');
+
+function renderBook() {
+  pages.forEach((p, i) => {
+    if (i < currentPage) {
+      p.style.transform = 'rotateY(-180deg)';
+      p.style.zIndex = i;
+    } else {
+      p.style.transform = 'rotateY(0deg)';
+      p.style.zIndex = totalPages - i;
+    }
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === currentPage));
+  document.getElementById('bookPrev').disabled = currentPage === 0;
+  document.getElementById('bookNext').disabled = currentPage === totalPages - 1;
+}
+
+function bookFlip(dir) {
+  const next = currentPage + dir;
+  if (next < 0 || next >= totalPages) return;
+  currentPage = next;
+  renderBook();
+}
+
+// Touch swipe for book
+let touchStartX = 0;
+const bookContainer = document.getElementById('bookContainer');
+bookContainer.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+}, { passive: true });
+bookContainer.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) bookFlip(dx > 0 ? -1 : 1);
+});
+
+renderBook();
+
+// ===== Knowledge Accordion =====
+function toggleKnowledge(id) {
+  const item = document.getElementById(id);
+  const body = item.querySelector('.knowledge-body');
+  const isOpen = item.classList.contains('open');
+  
+  if (isOpen) {
+    body.style.maxHeight = '0';
+    item.classList.remove('open');
+  } else {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    item.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
